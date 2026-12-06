@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182338">
+  <meta name="description" content="English Learning Materials Grade XII: Intensifiers (Adjectives and Adverbs) and Cause and Effect Expressions. PSA Ganjil 2026/2027.">
+  <title>Intensifiers &amp; Cause and Effect Expressions | Grade XII</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #182338;
+      --navy-2: #22314f;
+      --ink: #1d2433;
+      --muted: #5b6477;
+      --paper: #f7f5f0;
+      --card: #ffffff;
+      --line: #e3ded3;
+      --amber: #e0a526;
+      --amber-soft: #fbf0d4;
+      --amber-ink: #8a5a00;
+      --teal: #16897c;
+      --teal-soft: #d9f0ec;
+      --teal-ink: #0c5a51;
+      --coral: #d1563f;
+      --coral-soft: #fbe3dd;
+      --good: #1f8a4c;
+      --bad: #c0392b;
+      --head: "Manrope", system-ui, sans-serif;
+      --body: "DM Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: #0f1625;
+      color: var(--ink);
+      font-family: var(--body);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- stage: fixed 1920x1080 canvas scaled to fit ---------- */
+    .viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+    .stage {
+      position: absolute; left: 50%; top: 50%;
+      width: 1920px; height: 1080px;
+      transform-origin: center center;
+      transform: translate(-50%, -50%) scale(var(--s, 1));
+    }
+    .slide {
+      position: absolute; inset: 0;
+      background: var(--paper);
+      padding: 96px 120px 110px;
+      display: flex; flex-direction: column;
+      opacity: 0; visibility: hidden;
+      transition: opacity .45s ease, visibility .45s;
+      overflow: hidden;
+    }
+    .slide.active { opacity: 1; visibility: visible; }
+    .slide.active .rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    .slide.active .rise:nth-child(2) { animation-delay: .06s; }
+    .slide.active .rise:nth-child(3) { animation-delay: .12s; }
+    .slide.active .rise:nth-child(4) { animation-delay: .18s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: none; }
+      .slide.active .rise { animation: none; }
+    }
+
+    /* ---------- typography ---------- */
+    .eyebrow {
+      font-family: var(--head); font-weight: 800; font-size: 24px;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--amber-ink); margin-bottom: 18px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .eyebrow::before { content: ""; width: 44px; height: 4px; border-radius: 2px; background: currentColor; }
+    .ce .eyebrow { color: var(--teal-ink); }
+    h1, h2, h3 { font-family: var(--head); color: var(--navy); line-height: 1.08; }
+    h2 { font-size: 72px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 40px; }
+    h3 { font-size: 30px; font-weight: 800; margin-bottom: 16px; letter-spacing: -.005em; }
+    p { font-size: 32px; line-height: 1.45; }
+    .lead { font-size: 36px; line-height: 1.45; color: var(--ink); max-width: 1500px; }
+    .indo { font-size: 30px; color: var(--muted); font-style: italic; }
+    .label {
+      font-family: var(--head); font-weight: 800; font-size: 20px;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* ---------- building blocks ---------- */
+    .grid { display: grid; gap: 40px; }
+    .g2 { grid-template-columns: 1fr 1fr; }
+    .g-55-45 { grid-template-columns: 1.1fr .9fr; }
+    .card {
+      background: var(--card); border: 2px solid var(--line);
+      border-radius: 24px; padding: 36px 40px;
+    }
+    .card.tint-a { background: var(--amber-soft); border-color: #efd99c; }
+    .card.tint-t { background: var(--teal-soft); border-color: #a9dcd3; }
+    .card.dark { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .card.dark h3, .card.dark .label { color: #fff; }
+    .card.dark .label { opacity: .7; }
+
+    ul.ex, ol.ex { list-style: none; display: grid; gap: 16px; }
+    ul.ex li, ol.ex li { font-size: 32px; line-height: 1.4; padding-left: 44px; position: relative; }
+    ul.ex li::before {
+      content: ""; position: absolute; left: 6px; top: .55em;
+      width: 14px; height: 14px; border-radius: 50%; background: var(--amber);
+    }
+    .ce ul.ex li::before { background: var(--teal); }
+    ol.ex { counter-reset: n; }
+    ol.ex li { counter-increment: n; padding-left: 58px; }
+    ol.ex li::before {
+      content: counter(n); position: absolute; left: 0; top: .12em;
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--navy); color: #fff;
+      font: 800 22px/40px var(--head); text-align: center;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 14px; }
+    .chip {
+      font: 700 28px/1 var(--head); padding: 16px 24px; border-radius: 999px;
+      background: var(--card); border: 2px solid var(--line); color: var(--navy);
+    }
+
+    .pattern {
+      display: inline-flex; align-items: center; gap: 18px; flex-wrap: wrap;
+      font: 800 34px/1 var(--head); color: var(--navy);
+    }
+    .pattern .blk { padding: 20px 28px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
+    .pattern .blk.i { background: var(--amber); border-color: var(--amber); color: var(--navy); }
+    .pattern .blk.c { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .pattern .blk.e { background: var(--coral); border-color: var(--coral); color: #fff; }
+    .pattern .blk.x { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .pattern .op { color: var(--muted); font-weight: 700; }
+
+    /* inline highlights in example sentences */
+    .int { color: var(--amber-ink); font-weight: 700; background: var(--amber-soft); padding: 0 8px; border-radius: 8px; }
+    .adj, .adv { font-weight: 700; color: var(--navy); border-bottom: 4px solid var(--amber); }
+    .adv { border-bottom-style: dashed; }
+    .conn { color: #fff; background: var(--teal); font-weight: 700; padding: 0 10px; border-radius: 8px; }
+    .cause { color: var(--teal-ink); font-weight: 700; }
+    .effect { color: #a33a26; font-weight: 700; }
+    .tag {
+      display: inline-block; font: 800 18px/1 var(--head); letter-spacing: .08em;
+      text-transform: uppercase; padding: 8px 12px; border-radius: 8px; vertical-align: middle;
+      margin-left: 10px;
+    }
+    .tag.adj-t { background: var(--amber-soft); color: var(--amber-ink); }
+    .tag.adv-t { background: var(--navy); color: #fff; }
+
+    .callout {
+      display: flex; gap: 28px; align-items: center;
+      background: var(--navy); color: #fff; border-radius: 24px; padding: 32px 44px;
+    }
+    .callout .k { font: 800 22px/1 var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); white-space: nowrap; }
+    .ce .callout .k { color: #7fd8cc; }
+    .callout p { font-size: 32px; }
+
+    table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 2px solid var(--line); border-radius: 22px; overflow: hidden; }
+    th, td { text-align: left; padding: 18px 30px; font-size: 30px; border-bottom: 2px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    th { background: var(--navy); color: #fff; font: 800 22px/1.2 var(--head); letter-spacing: .12em; text-transform: uppercase; }
+    td:first-child { font-family: var(--head); font-weight: 800; color: var(--navy); }
+    tbody tr:nth-child(even) td { background: #fbfaf7; }
+
+    .footer-note { margin-top: auto; }
+
+    /* ---------- title & divider slides ---------- */
+    .slide.title, .slide.divider {
+      background: var(--navy); color: #fff;
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(224,165,38,.22), transparent 38%),
+        radial-gradient(circle at 8% 100%, rgba(22,137,124,.28), transparent 42%);
+    }
+    .slide.title h1, .slide.divider h1, .slide.divider h2 { color: #fff; }
+    .title .kicker { font: 800 26px/1 var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--amber); margin-bottom: 60px; }
+    .title h1 { font-size: 104px; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+    .title h1 small { display: block; font-size: 52px; font-weight: 700; color: #c9d1e2; letter-spacing: -.01em; margin-top: 18px; }
+    .title .amp { display: block; width: 120px; height: 6px; background: var(--amber); border-radius: 3px; margin: 56px 0; }
+    .title h1.t2 { color: #fff; }
+    .title .meta { margin-top: auto; display: flex; gap: 20px; }
+    .title .pill {
+      font: 800 30px/1 var(--head); padding: 22px 34px; border-radius: 999px;
+      border: 2px solid rgba(255,255,255,.3); color: #fff;
+    }
+    .title .pill.solid { background: var(--amber); border-color: var(--amber); color: var(--navy); }
+
+    .divider .kicker { font: 800 26px/1 var(--head); letter-spacing: .2em; text-transform: uppercase; color: #7fd8cc; margin-bottom: 30px; }
+    .divider h2 { font-size: 96px; margin-bottom: 20px; }
+    .divider .sub { font-size: 40px; color: #c9d1e2; margin-bottom: 64px; }
+    .ce-big { display: grid; grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: stretch; }
+    .ce-big .box { border-radius: 28px; padding: 44px 48px; }
+    .ce-big .box.c { background: var(--teal); }
+    .ce-big .box.e { background: var(--coral); }
+    .ce-big .box .w { font: 800 64px/1 var(--head); color: #fff; }
+    .ce-big .box .w span { opacity: .75; font-weight: 700; }
+    .ce-big .box p { margin-top: 18px; color: #fff; font-size: 32px; }
+    .ce-big .arrow { align-self: center; font: 800 80px/1 var(--head); color: #fff; opacity: .8; }
+    .divider .closing { margin-top: auto; font-size: 32px; color: #dfe4ee; max-width: 1400px; }
+
+    /* ---------- slide-specific ---------- */
+    .meaning { display: inline-flex; gap: 14px; align-items: baseline; font-size: 32px; }
+    .meaning b { font-family: var(--head); font-weight: 800; color: var(--teal-ink); font-size: 36px; }
+
+    .identify .big { font: 800 46px/1.2 var(--head); color: var(--navy); margin-bottom: 26px; }
+    .identify ul.ex li { font-size: 30px; }
+
+    .flow { display: flex; align-items: center; gap: 22px; margin-top: 30px; }
+    .flow .n { flex: 1; border-radius: 20px; padding: 26px 30px; font-size: 30px; line-height: 1.35; }
+    .flow .n.c { background: var(--teal-soft); border: 2px solid #a9dcd3; }
+    .flow .n.e { background: var(--coral-soft); border: 2px solid #f2bfb3; }
+    .flow .n .label { margin-bottom: 8px; }
+    .flow .n.c .label { color: var(--teal-ink); }
+    .flow .n.e .label { color: #a33a26; }
+    .flow .arr { font: 800 56px/1 var(--head); color: var(--navy); }
+
+    .check { display: grid; gap: 14px; }
+    .check div { font-size: 32px; display: flex; gap: 18px; align-items: center; }
+    .check .mk { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font: 800 28px/1 var(--head); color: #fff; flex: none; }
+    .check .ok .mk { background: var(--good); }
+    .check .no .mk { background: var(--bad); }
+    .check .no span:last-child { text-decoration: line-through; text-decoration-color: rgba(192,57,43,.6); color: var(--muted); }
+
+    .summary table td, .summary table th { padding: 15px 26px; font-size: 28px; }
+    .summary table th { font-size: 20px; }
+    .summary ol.ex { gap: 12px; }
+    .summary ol.ex li { font-size: 27px; }
+    .fn { display: inline-block; font: 800 20px/1 var(--head); letter-spacing: .1em; text-transform: uppercase; padding: 9px 14px; border-radius: 8px; }
+    .fn.c { background: var(--teal-soft); color: var(--teal-ink); }
+    .fn.e { background: var(--coral-soft); color: #a33a26; }
+    .finale {
+      margin-top: 28px; display: flex; justify-content: space-between; align-items: center;
+      background: var(--navy); color: #fff; border-radius: 22px; padding: 26px 40px;
+    }
+    .finale .a { font: 800 30px/1.2 var(--head); }
+    .finale .b { font: 800 30px/1 var(--head); color: var(--amber); letter-spacing: .04em; }
+
+    /* slide number on stage */
+    .pgno { position: absolute; right: 120px; bottom: 48px; font: 700 22px/1 var(--head); color: var(--muted); letter-spacing: .1em; }
+    .title .pgno, .divider .pgno { color: rgba(255,255,255,.5); }
+    .topic { position: absolute; left: 120px; bottom: 48px; font: 700 20px/1 var(--head); letter-spacing: .12em; text-transform: uppercase; color: #a3a9b6; }
+    .title .topic, .divider .topic { display: none; }
+
+    /* ---------- controls (outside stage, real pixels) ---------- */
+    .progress { position: fixed; left: 0; top: 0; height: 4px; background: var(--amber); width: 0; transition: width .35s ease; z-index: 5; }
+    .controls {
+      position: fixed; right: 18px; bottom: 18px; z-index: 5;
+      display: flex; gap: 8px; align-items: center;
+      background: rgba(15,22,37,.78); backdrop-filter: blur(8px);
+      padding: 8px; border-radius: 14px;
+      transition: opacity .3s;
+    }
+    .controls.idle { opacity: 0; }
+    .controls button {
+      width: 44px; height: 44px; border-radius: 10px; border: 0; cursor: pointer;
+      background: rgba(255,255,255,.1); color: #fff; font: 700 20px/1 var(--head);
+      display: grid; place-items: center;
+    }
+    .controls button:hover { background: rgba(255,255,255,.2); }
+    .controls button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+    .controls button:disabled { opacity: .35; cursor: default; }
+    .controls .count { color: #fff; font: 700 15px/1 var(--head); min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+    .home-link { position: fixed; left: 18px; bottom: 18px; z-index: 5; color: rgba(255,255,255,.75); font: 600 14px/1 var(--body); text-decoration: none; background: rgba(15,22,37,.78); padding: 12px 14px; border-radius: 12px; transition: opacity .3s; }
+    .home-link:hover { color: #fff; }
+    .home-link.idle { opacity: 0; }
+
+    /* ---------- print: one slide per page ---------- */
+    @media print {
+      @page { size: 1920px 1080px; margin: 0; }
+      body { background: none; overflow: visible; }
+      .viewport { position: static; display: block; }
+      .stage { position: static; transform: none; width: 1920px; height: auto; }
+      .slide { position: relative; opacity: 1; visibility: visible; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
+      .slide .rise { animation: none !important; }
+      .controls, .progress, .home-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<a class="home-link" href="../" id="home">&larr; DEE Projects</a>
+
+<div class="viewport">
+<main class="stage" id="stage">
+
+  <!-- 1 -->
+  <section class="slide title" aria-label="Slide 1">
+    <div class="kicker rise">English Learning Materials</div>
+    <div class="rise">
+      <h1>Intensifiers<small>Adjectives and Adverbs</small></h1>
+      <span class="amp"></span>
+      <h1 class="t2">Cause and Effect<small>Expressions</small></h1>
+    </div>
+    <div class="meta rise">
+      <span class="pill solid">Grade XII</span>
+      <span class="pill">PSA Ganjil 2026/2027</span>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" aria-label="Slide 2">
+    <div class="eyebrow">Intensifiers</div>
+    <h2>What are intensifiers?</h2>
+    <div class="grid g-55-45">
+      <div class="rise">
+        <p class="lead">Intensifiers are words used to make the meaning of <b>adjectives</b> or <b>adverbs</b> stronger or weaker.</p>
+        <div class="card tint-a" style="margin-top:36px">
+          <div class="label">In Indonesian</div>
+          <p class="indo">Intensifier adalah kata yang digunakan untuk memperkuat atau memperlemah makna <i>adjective</i> (kata sifat) dan <i>adverb</i> (kata keterangan).</p>
+        </div>
+      </div>
+      <div class="card rise">
+        <h3>Examples</h3>
+        <ul class="ex">
+          <li>The movie is <span class="int">very</span> <span class="adj">interesting</span>.</li>
+          <li>She runs <span class="int">extremely</span> <span class="adv">fast</span>.</li>
+          <li>The test is <span class="int">quite</span> <span class="adj">difficult</span>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout footer-note rise">
+      <span class="k">Key point</span>
+      <p>Intensifiers express the <b>degree</b> or <b>intensity</b> of an adjective or adverb.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" aria-label="Slide 3">
+    <div class="eyebrow">Intensifiers</div>
+    <h2>Common intensifiers</h2>
+    <div class="grid g2 rise">
+      <table>
+        <thead><tr><th>Intensifier</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Very</td><td>Sangat</td></tr>
+          <tr><td>Extremely</td><td>Sangat sekali</td></tr>
+          <tr><td>Really</td><td>Benar-benar</td></tr>
+          <tr><td>Quite</td><td>Cukup</td></tr>
+          <tr><td>Rather</td><td>Agak / cukup</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Intensifier</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Fairly</td><td>Lumayan</td></tr>
+          <tr><td>Absolutely</td><td>Sepenuhnya</td></tr>
+          <tr><td>Completely</td><td>Sepenuhnya</td></tr>
+          <tr><td>Totally</td><td>Sepenuhnya</td></tr>
+          <tr><td>Incredibly</td><td>Luar biasa</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout footer-note rise">
+      <span class="k">Note</span>
+      <p>Intensifiers can modify <b>adjectives</b> and <b>adverbs</b>, depending on the context.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" aria-label="Slide 4">
+    <div class="eyebrow">Intensifiers + Adjectives</div>
+    <h2>Intensifiers that modify adjectives</h2>
+    <div class="grid g2">
+      <div class="rise">
+        <h3>What is an adjective?</h3>
+        <p>An adjective is a word that describes the <b>qualities</b>, <b>characteristics</b>, or <b>conditions</b> of a person, place, thing, or situation.</p>
+        <div class="label" style="margin-top:34px">Examples of adjectives</div>
+        <div class="chips">
+          <span class="chip">beautiful</span><span class="chip">difficult</span><span class="chip">important</span><span class="chip">expensive</span>
+          <span class="chip">happy</span><span class="chip">dangerous</span><span class="chip">interesting</span><span class="chip">tired</span>
+        </div>
+      </div>
+      <div class="rise">
+        <div class="label">Sentence pattern</div>
+        <div class="pattern" style="margin-bottom:34px"><span class="blk i">INTENSIFIER</span><span class="op">+</span><span class="blk x">ADJECTIVE</span></div>
+        <div class="card">
+          <h3>Examples</h3>
+          <ol class="ex">
+            <li>The exam is <span class="int">very</span> <span class="adj">difficult</span>.</li>
+            <li>This building is <span class="int">extremely</span> <span class="adj">tall</span>.</li>
+            <li>She is <span class="int">really</span> <span class="adj">happy</span>.</li>
+            <li>The answer is <span class="int">absolutely</span> <span class="adj">correct</span>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" aria-label="Slide 5">
+    <div class="eyebrow">Intensifiers + Adverbs</div>
+    <h2>Intensifiers that modify adverbs</h2>
+    <div class="grid g2">
+      <div class="rise">
+        <h3>What is an adverb?</h3>
+        <p>An adverb is a word that modifies a <b>verb</b>, an <b>adjective</b>, or <b>another adverb</b>.</p>
+        <p style="margin-top:16px">Adverbs of manner explain <b>HOW</b> an action is performed.</p>
+        <div class="label" style="margin-top:34px">Examples of adverbs</div>
+        <div class="chips">
+          <span class="chip">quickly</span><span class="chip">slowly</span><span class="chip">carefully</span><span class="chip">beautifully</span>
+          <span class="chip">clearly</span><span class="chip">easily</span><span class="chip">efficiently</span><span class="chip">peacefully</span>
+        </div>
+      </div>
+      <div class="rise">
+        <div class="label">Sentence pattern</div>
+        <div class="pattern" style="margin-bottom:34px"><span class="blk i">INTENSIFIER</span><span class="op">+</span><span class="blk x">ADVERB</span></div>
+        <div class="card">
+          <h3>Examples</h3>
+          <ol class="ex">
+            <li>She speaks <span class="int">very</span> <span class="adv">clearly</span>.</li>
+            <li>He drives <span class="int">extremely</span> <span class="adv">carefully</span>.</li>
+            <li>They work <span class="int">really</span> <span class="adv">hard</span>.</li>
+            <li>The students completed the task <span class="int">quite</span> <span class="adv">easily</span>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide identify" aria-label="Slide 6">
+    <div class="eyebrow">Intensifiers</div>
+    <h2>How to identify intensifiers</h2>
+    <p class="lead" style="margin-bottom:36px">Look at the word that comes <b>after</b> the intensifier.</p>
+    <div class="grid g2 rise">
+      <div class="card tint-a">
+        <div class="label">1 · Intensifier + Adjective</div>
+        <div class="big">She is <span class="int">VERY</span> <span class="adj">SMART</span>.</div>
+        <ul class="ex">
+          <li><b>Very</b> = Intensifier</li>
+          <li><b>Smart</b> = Adjective</li>
+          <li><i>Smart</i> describes her quality.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="label">2 · Intensifier + Adverb</div>
+        <div class="big">She speaks <span class="int">VERY</span> <span class="adv">FLUENTLY</span>.</div>
+        <ul class="ex">
+          <li><b>Very</b> = Intensifier</li>
+          <li><b>Fluently</b> = Adverb</li>
+          <li><i>Fluently</i> describes how she speaks.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout footer-note rise">
+      <span class="k">Remember</span>
+      <p>The word being modified determines whether it is an adjective or an adverb.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" aria-label="Slide 7">
+    <div class="eyebrow">Intensifiers</div>
+    <h2>Adjective vs. adverb</h2>
+    <div class="grid" style="grid-template-columns: .72fr 1.28fr; align-items:start">
+      <table class="rise">
+        <thead><tr><th>Adjective</th><th>Adverb</th></tr></thead>
+        <tbody>
+          <tr><td>Careful</td><td>Careful<b>ly</b></td></tr>
+          <tr><td>Quick</td><td>Quick<b>ly</b></td></tr>
+          <tr><td>Beautiful</td><td>Beautiful<b>ly</b></td></tr>
+          <tr><td>Slow</td><td>Slow<b>ly</b></td></tr>
+          <tr><td>Clear</td><td>Clear<b>ly</b></td></tr>
+          <tr><td>Easy</td><td>Eas<b>ily</b></td></tr>
+        </tbody>
+      </table>
+      <div class="rise">
+        <div class="card" style="margin-bottom:28px">
+          <h3>Compare the sentences</h3>
+          <ol class="ex">
+            <li>He is <span class="int">very</span> <span class="adj">careful</span>. <span class="tag adj-t">Adjective</span></li>
+            <li>He works <span class="int">very</span> <span class="adv">carefully</span>. <span class="tag adv-t">Adverb</span></li>
+            <li>She is <span class="int">extremely</span> <span class="adj">beautiful</span>. <span class="tag adj-t">Adjective</span></li>
+            <li>She sings <span class="int">extremely</span> <span class="adv">beautifully</span>. <span class="tag adv-t">Adverb</span></li>
+          </ol>
+        </div>
+        <div class="card dark">
+          <div class="label">Key points</div>
+          <ul class="ex" style="gap:10px">
+            <li style="color:#fff"><b>Adjective</b> describes a quality or condition.</li>
+            <li style="color:#fff"><b>Adverb</b> describes how an action is performed.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide divider ce" aria-label="Slide 8">
+    <div class="kicker rise">Part 2</div>
+    <h2 class="rise">Cause and Effect Expressions</h2>
+    <div class="sub rise">Understanding reasons and results in English</div>
+    <div class="ce-big rise">
+      <div class="box c">
+        <div class="w">CAUSE <span>= Sebab</span></div>
+        <p>The reason why something happens.</p>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <div class="box e">
+        <div class="w">EFFECT <span>= Akibat</span></div>
+        <p>The result or consequence of something happening.</p>
+      </div>
+    </div>
+    <p class="closing rise">Cause and effect expressions help us connect ideas and explain relationships between events.</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide ce" aria-label="Slide 9">
+    <div class="eyebrow">Cause and Effect</div>
+    <h2>What are cause and effect?</h2>
+    <p class="lead rise">Cause and effect describes the relationship between a <b>reason</b> and its <b>result</b>.</p>
+    <div class="grid g2 rise" style="margin-top:36px">
+      <div class="card tint-t">
+        <div class="label" style="color:var(--teal-ink)">Cause</div>
+        <p>The reason why something happens.</p>
+      </div>
+      <div class="card" style="background:var(--coral-soft);border-color:#f2bfb3">
+        <div class="label" style="color:#a33a26">Effect</div>
+        <p>The result or consequence of an event.</p>
+      </div>
+    </div>
+    <div class="card rise footer-note">
+      <div class="label">Example</div>
+      <p style="font-size:38px"><span class="cause">The students studied hard</span>, <span class="conn">so</span> <span class="effect">they passed the examination</span>.</p>
+      <div class="flow">
+        <div class="n c"><div class="label">Cause</div>The students studied hard.</div>
+        <div class="arr">&rarr;</div>
+        <div class="n e"><div class="label">Effect</div>They passed the examination.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide ce" aria-label="Slide 10">
+    <div class="eyebrow">Expression 1</div>
+    <h2>Because</h2>
+    <div class="grid g-55-45">
+      <div class="rise">
+        <p>Because is used to introduce a <b>reason</b> or <b>cause</b>.</p>
+        <div class="meaning" style="margin:18px 0 36px">Meaning: <b>Karena</b></div>
+        <div class="label">Sentence patterns</div>
+        <div style="display:grid;gap:18px">
+          <div class="pattern"><span class="blk e">Effect</span><span class="op">+</span><span class="blk x">because</span><span class="op">+</span><span class="blk c">Cause</span></div>
+          <div class="pattern"><span class="blk x">Because</span><span class="op">+</span><span class="blk c">Cause,</span><span class="op">+</span><span class="blk e">Effect</span></div>
+        </div>
+      </div>
+      <div class="card rise">
+        <h3>Examples</h3>
+        <ul class="ex">
+          <li><span class="effect">I stayed at home</span> <span class="conn">because</span> <span class="cause">it was raining</span>.</li>
+          <li><span class="conn">Because</span> <span class="cause">she was sick</span>, <span class="effect">she did not attend school</span>.</li>
+          <li><span class="effect">We should save energy</span> <span class="conn">because</span> <span class="cause">natural resources are limited</span>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout footer-note rise">
+      <span class="k">Grammar note</span>
+      <p><b>Because</b> is followed by a clause (Subject + Verb). &nbsp;e.g. Because <b style="color:#7fd8cc">IT WAS RAINING</b>.</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide ce" aria-label="Slide 11">
+    <div class="eyebrow">Expression 2</div>
+    <h2>Therefore</h2>
+    <div class="grid g-55-45">
+      <div class="rise">
+        <p>Therefore is used to show a <b>result</b> or <b>conclusion</b>.</p>
+        <div class="meaning" style="margin:18px 0 36px">Meaning: <b>Oleh karena itu</b></div>
+        <div class="label">Sentence pattern</div>
+        <div class="pattern"><span class="blk c">Cause.</span><span class="blk x">Therefore,</span><span class="op">+</span><span class="blk e">Effect.</span></div>
+      </div>
+      <div class="card rise">
+        <h3>Examples</h3>
+        <ul class="ex">
+          <li><span class="cause">The electricity was cut off.</span> <span class="conn">Therefore,</span> <span class="effect">we used candles</span>.</li>
+          <li><span class="cause">Renewable energy is environmentally friendly.</span> <span class="conn">Therefore,</span> <span class="effect">we should use it</span>.</li>
+          <li><span class="cause">He forgot to charge his phone.</span> <span class="conn">Therefore,</span> <span class="effect">his phone ran out of battery</span>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout footer-note rise">
+      <span class="k">Grammar note</span>
+      <p><b>Therefore</b> is commonly used to connect two complete ideas.</p>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide ce" aria-label="Slide 12">
+    <div class="eyebrow">Expression 3</div>
+    <h2>As a result &amp; Consequently</h2>
+    <div class="grid g2 rise">
+      <div class="card">
+        <div class="label">A · As a result</div>
+        <div class="meaning" style="margin-bottom:14px">Meaning: <b>Sebagai hasilnya / akibatnya</b></div>
+        <p style="color:var(--muted)">Used to introduce the result of an event.</p>
+        <div class="label" style="margin-top:30px">Example</div>
+        <p><span class="cause">It rained heavily.</span> <span class="conn">As a result,</span> <span class="effect">the streets were flooded</span>.</p>
+      </div>
+      <div class="card">
+        <div class="label">B · Consequently</div>
+        <div class="meaning" style="margin-bottom:14px">Meaning: <b>Akibatnya / sebagai konsekuensinya</b></div>
+        <p style="color:var(--muted)">Used to show the consequence of an action or situation.</p>
+        <div class="label" style="margin-top:30px">Example</div>
+        <p><span class="cause">He did not study for the test.</span> <span class="conn">Consequently,</span> <span class="effect">he got a low score</span>.</p>
+      </div>
+    </div>
+    <div class="footer-note rise">
+      <div class="label">Sentence pattern</div>
+      <div class="pattern"><span class="blk c">Cause.</span><span class="blk x">As a result / Consequently,</span><span class="op">+</span><span class="blk e">Effect.</span></div>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide ce" aria-label="Slide 13">
+    <div class="eyebrow">Expression 4</div>
+    <h2>Due to</h2>
+    <div class="grid g-55-45">
+      <div class="rise">
+        <p>Due to is used to introduce a <b>cause</b> or <b>reason</b>.</p>
+        <div class="meaning" style="margin:14px 0 28px">Meaning: <b>Karena / disebabkan oleh</b></div>
+        <div class="label">Sentence pattern</div>
+        <div class="pattern" style="margin-bottom:30px"><span class="blk e">Effect</span><span class="op">+</span><span class="blk x">due to</span><span class="op">+</span><span class="blk c">Noun Phrase</span></div>
+        <div class="card" style="padding:28px 36px">
+          <ul class="ex" style="gap:12px">
+            <li style="font-size:29px"><span class="effect">The match was canceled</span> <span class="conn">due to</span> <span class="cause">heavy rain</span>.</li>
+            <li style="font-size:29px"><span class="effect">Many animals are endangered</span> <span class="conn">due to</span> <span class="cause">habitat destruction</span>.</li>
+            <li style="font-size:29px"><span class="effect">The school was closed</span> <span class="conn">due to</span> <span class="cause">bad weather</span>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rise" style="display:grid;gap:28px;align-content:start">
+        <div class="card dark">
+          <div class="label" style="color:var(--amber);opacity:1">Important grammar note</div>
+          <p style="font-size:30px">Due to is followed by a <b style="color:#7fd8cc">noun phrase</b>, NOT a complete clause.</p>
+        </div>
+        <div class="card check">
+          <div class="ok"><span class="mk">✓</span><span>Due to <b>heavy rain</b>.</span></div>
+          <div class="no"><span class="mk">✗</span><span>Due to it rained heavily.</span></div>
+        </div>
+        <div class="card tint-t">
+          <div class="label" style="color:var(--teal-ink)">Comparison</div>
+          <p style="font-size:30px"><b>Because</b> it rained heavily. <span class="fn c">clause</span></p>
+          <p style="font-size:30px;margin-top:8px"><b>Due to</b> the heavy rain. <span class="fn c">noun phrase</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide ce summary" aria-label="Slide 14" style="padding-top:80px">
+    <div class="eyebrow">Summary</div>
+    <h2 style="margin-bottom:30px">Cause and effect expressions</h2>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap:44px; align-items:start">
+      <table class="rise">
+        <thead><tr><th>Expression</th><th>Function</th><th>Structure</th></tr></thead>
+        <tbody>
+          <tr><td>Because</td><td><span class="fn c">Cause</span></td><td>Subject + Verb</td></tr>
+          <tr><td>Therefore</td><td><span class="fn e">Effect</span></td><td>Complete sentence</td></tr>
+          <tr><td>As a result</td><td><span class="fn e">Effect</span></td><td>Complete sentence</td></tr>
+          <tr><td>Consequently</td><td><span class="fn e">Effect</span></td><td>Complete sentence</td></tr>
+          <tr><td>Due to</td><td><span class="fn c">Cause</span></td><td>Noun phrase</td></tr>
+        </tbody>
+      </table>
+      <div class="rise">
+        <div class="label">Key points to remember</div>
+        <ol class="ex">
+          <li><b>Because</b> and <b>due to</b> introduce causes.</li>
+          <li><b>Therefore</b>, <b>as a result</b>, and <b>consequently</b> introduce effects.</li>
+          <li><b>Because</b> is followed by a clause (Subject + Verb).</li>
+          <li><b>Due to</b> is followed by a noun phrase.</li>
+          <li>Always pay attention to the grammatical structure after each expression.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="finale footer-note rise">
+      <span class="a">Understand the function, not just memorize the meaning!</span>
+      <span class="b">Good luck &amp; keep learning!</span>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<nav class="controls" id="controls" aria-label="Slide navigation">
+  <button id="prev" aria-label="Previous slide">&larr;</button>
+  <span class="count" id="count" aria-live="polite">1 / 14</span>
+  <button id="next" aria-label="Next slide">&rarr;</button>
+  <button id="fs" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button>
+</nav>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var count = document.getElementById('count');
+  var progress = document.getElementById('progress');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var controls = document.getElementById('controls');
+  var home = document.getElementById('home');
+  var i = 0;
+
+  // stamp page numbers + section footer onto each slide
+  slides.forEach(function (s, n) {
+    var pg = document.createElement('div');
+    pg.className = 'pgno';
+    pg.textContent = String(n + 1).padStart(2, '0') + ' / ' + total;
+    s.appendChild(pg);
+    var tp = document.createElement('div');
+    tp.className = 'topic';
+    tp.textContent = s.classList.contains('ce') ? 'Cause and Effect Expressions · Grade XII' : 'Intensifiers · Grade XII';
+    s.appendChild(tp);
+  });
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.setProperty('--s', s);
+  }
+
+  function go(n, push) {
+    n = Math.max(0, Math.min(total - 1, n));
+    slides[i].classList.remove('active');
+    slides[i].setAttribute('aria-hidden', 'true');
+    i = n;
+    slides[i].classList.add('active');
+    slides[i].removeAttribute('aria-hidden');
+    count.textContent = (i + 1) + ' / ' + total;
+    progress.style.width = ((i + 1) / total * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === total - 1;
+    if (push !== false) history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function fromHash() {
+    var n = parseInt(location.hash.slice(1), 10);
+    return isNaN(n) ? 0 : n - 1;
+  }
+
+  slides.forEach(function (s) { s.setAttribute('aria-hidden', 'true'); });
+  fit();
+  go(fromHash(), false);
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { go(fromHash(), false); });
+  prev.addEventListener('click', function () { go(i - 1); });
+  next.addEventListener('click', function () { go(i + 1); });
+
+  function toggleFs() {
+    if (!document.fullscreenElement) { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+    else { document.exitFullscreen && document.exitFullscreen(); }
+  }
+  document.getElementById('fs').addEventListener('click', toggleFs);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
+        if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+        e.preventDefault(); go(i + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+        e.preventDefault(); go(i - 1); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End': e.preventDefault(); go(total - 1); break;
+      case 'f': case 'F': toggleFs(); break;
+    }
+  });
+
+  // click on slide body: right 2/3 = next, left 1/3 = previous
+  document.querySelector('.viewport').addEventListener('click', function (e) {
+    if (e.target.closest('a, button')) return;
+    if (e.clientX < window.innerWidth / 3) go(i - 1); else go(i + 1);
+  });
+
+  // swipe
+  var sx = null, sy = null;
+  document.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+    sx = sy = null;
+  });
+
+  // hide controls when idle
+  var t;
+  function wake() {
+    controls.classList.remove('idle'); home.classList.remove('idle');
+    clearTimeout(t);
+    t = setTimeout(function () { controls.classList.add('idle'); home.classList.add('idle'); }, 2500);
+  }
+  ['mousemove', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, wake, { passive: true }); });
+  wake();
+})();
+</script>
+</body>
+</html>
