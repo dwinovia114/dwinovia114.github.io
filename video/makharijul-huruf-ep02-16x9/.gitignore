@@ -1,0 +1,4 @@
+out/
+# Traditional Arabic is a Microsoft Windows font: supplied locally by Dwi, never committed
+assets/fonts/trado*.ttf
+assets/fonts/tradbdo*.ttf
